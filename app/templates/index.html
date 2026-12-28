@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FaceGuard Studio — Face Recognition System</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>FaceGuard Studio</h1>
+    </div>
+    <a href="/logout" class="btn btn-secondary">Logout</a>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Registered Faces</span>
+        <strong id="statPersons">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Total Detections</span>
+        <strong id="statDetections">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Known Matches</span>
+        <strong id="statKnown">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Unknown Alerts</span>
+        <strong id="statUnknown">0</strong>
+      </div>
+    </section>
+
+    <section class="workspace-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Image & Live Camera</h2>
+          <div class="btn-group">
+            <label class="btn btn-primary" for="imageInput">Upload Image</label>
+            <input type="file" id="imageInput" accept="image/*" hidden />
+            <button id="cameraToggleBtn" class="btn btn-secondary">Open Camera</button>
+            <button id="captureBtn" class="btn btn-accent" disabled>Capture & Analyze</button>
+          </div>
+        </div>
+        <div class="preview-box">
+          <video id="webcamVideo" autoplay playsinline hidden></video>
+          <img id="resultPreview" alt="Detection preview" hidden />
+          <p id="previewPlaceholder">Upload an image or open camera to start.</p>
+        </div>
+        <div id="statusBar" class="status-bar">Ready</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Register New Person</h2>
+        </div>
+        <form id="registerForm" class="register-form">
+          <div class="field-group">
+            <label for="personName">Full Name</label>
+            <input type="text" id="personName" placeholder="e.g. Ali Khan" required />
+          </div>
+          <div class="field-group">
+            <label for="personRole">Role / Department</label>
+            <input type="text" id="personRole" placeholder="e.g. Staff, Student" value="Member" />
+          </div>
+          <div class="field-group">
+            <label for="personPhoto">Face Photo</label>
+            <input type="file" id="personPhoto" accept="image/*" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Register Face</button>
+        </form>
+
+        <h3 class="sub-heading">Registered Directory</h3>
+        <div id="personsList" class="persons-list"></div>
+      </div>
+    </section>
+
+    <section class="panel logs-panel">
+      <div class="panel-header">
+        <h2>Recent Detection Logs</h2>
+        <button id="refreshLogsBtn" class="btn btn-secondary">Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Person</th>
+              <th>Confidence</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="logsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — FaceGuard Studio</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="bio-login-page">
+  <div class="bio-left-visual">
+    <div class="left-content">
+      <div class="left-badge">FaceGuard Studio</div>
+      <h2 class="left-title">Smart Biometric<br />Face Recognition Platform</h2>
+      <p class="left-subtitle">
+        Real-time face detection, identity matching, and activity logging — all in one secure dashboard.
+      </p>
+
+      <div class="left-features">
+        <div class="left-feature-item">
+          <span class="feat-icon">◉</span>
+          <span>Live webcam &amp; image face detection</span>
+        </div>
+        <div class="left-feature-item">
+          <span class="feat-icon">◈</span>
+          <span>Instant identity matching with confidence score</span>
+        </div>
+        <div class="left-feature-item">
+          <span class="feat-icon">◎</span>
+          <span>Unknown person alerts &amp; capture gallery</span>
+        </div>
+      </div>
+
+      <div class="left-stats">
+        <div><strong>Fast</strong><span>REAL-TIME SCAN</span></div>
+        <div><strong>SQLite</strong><span>LOCAL STORAGE</span></div>
+        <div><strong>24/7</strong><span>MONITORING</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bio-login-wrapper">
+    <div class="bio-card">
+      <div class="right-topbar">
+        <span class="brand-dot"></span>
+        <span>FaceGuard Studio</span>
+      </div>
+
+      <div class="right-form-box">
+        <h1 class="signin-heading">Sign In</h1>
+
+        {% if error %}
+        <div class="alert-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" action="/login" class="login-form">
+          <div class="field-group">
+            <label for="username">Username</label>
+            <div class="input-with-icon">
+              <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="admin"
+                autocomplete="username"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="password">Password</label>
+            <div class="input-with-icon">
+              <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" class="eye-btn" id="togglePwd" aria-label="Toggle password">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-pill-dark">→ Sign In</button>
+        </form>
+      </div>
+
+      <div class="right-footer">
+        <span>&copy; 2026 FaceGuard Studio. All rights reserved.</span>
+        <span>Contact Us</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const togglePwd = document.getElementById("togglePwd");
+    const pwdInput = document.getElementById("password");
+    togglePwd.addEventListener("click", () => {
+      pwdInput.type = pwdInput.type === "password" ? "text" : "password";
+    });
+  </script>
+</body>
+</html>
